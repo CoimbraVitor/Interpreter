@@ -1,0 +1,43 @@
+classDiagram
+    class DiscountExpression {
+        <<interface>>
+        +interpret(PurchaseContext context) boolean
+    }
+
+    class PurchaseContext {
+        -String customerType
+        -double amount
+        +PurchaseContext(String customerType, double amount)
+        +getCustomerType() String
+        +getAmount() double
+    }
+
+    class VipCustomerExpression {
+        +interpret(PurchaseContext context) boolean
+    }
+
+    class PurchaseGreaterThanExpression {
+        -double minimumAmount
+        +PurchaseGreaterThanExpression(double minimumAmount)
+        +interpret(PurchaseContext context) boolean
+    }
+
+    class AndExpression {
+        -DiscountExpression left
+        -DiscountExpression right
+        +interpret(PurchaseContext context) boolean
+    }
+
+    class OrExpression {
+        -DiscountExpression left
+        -DiscountExpression right
+        +interpret(PurchaseContext context) boolean
+    }
+
+    DiscountExpression <|.. VipCustomerExpression
+    DiscountExpression <|.. PurchaseGreaterThanExpression
+    DiscountExpression <|.. AndExpression
+    DiscountExpression <|.. OrExpression
+    AndExpression --> DiscountExpression
+    OrExpression --> DiscountExpression
+    DiscountExpression --> PurchaseContext
